@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduPulse | Online Class Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    :root {
+      --bg: #07111f;
+      --bg-soft: rgba(255,255,255,0.06);
+      --card: rgba(255,255,255,0.08);
+      --text: #eef4ff;
+      --muted: #b7c2d9;
+      --primary: #7c5cff;
+      --secondary: #13c2ff;
+      --accent: #ff6bb2;
+      --success: #1ed760;
+      --warning: #ffb547;
+      --border: rgba(255,255,255,0.12);
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top left, rgba(124, 92, 255, 0.25), transparent 28%),
+        radial-gradient(circle at top right, rgba(19, 194, 255, 0.20), transparent 25%),
+        radial-gradient(circle at bottom center, rgba(255, 107, 178, 0.12), transparent 25%),
+        linear-gradient(135deg, #08101c, #09172a 45%, #04101b);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: -1;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent);
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(1200px, 92%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(18px);
+      background: rgba(6, 14, 25, 0.72);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 30px rgba(124, 92, 255, 0.35);
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .btn {
+      padding: 12px 20px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      box-shadow: 0 14px 30px rgba(71, 115, 255, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: #fff;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hero {
+      padding: 80px 0 50px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #d9e6ff;
+      margin-bottom: 22px;
+      font-size: 0.95rem;
+    }
+
+    .tag .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 12px var(--success);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4.7rem);
+      line-height: 1.05;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #fff, #9cc8ff, #c29cff, #63e3ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      max-width: 640px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .stat-card,
+    .glass,
+    .feature,
+    .course-card,
+    .review,
+    .pricing-card,
+    .contact-box,
+    .dashboard,
+    .video-card,
+    .mini-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .stat-card {
+      padding: 22px;
+    }
+
+    .stat-card h3 {
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+
+    .stat-card p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .dashboard {
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dashboard::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(124,92,255,0.45), transparent 65%);
+      top: -90px;
+      right: -60px;
+      pointer-events: none;
+    }
+
+    .dash-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .dash-title h3 {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .dash-title span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .live-pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(30, 215, 96, 0.12);
+      color: #8effb6;
+      border: 1px solid rgba(30, 215, 96, 0.25);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .video-card {
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .video-screen {
+      height: 230px;
+      border-radius: 20px;
+      background:
+        linear-gradient(160deg, rgba(124, 92, 255, 0.55), rgba(19, 194, 255, 0.3)),
+        url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80') center/cover;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .video-screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.6), transparent 55%);
+    }
+
+    .video-label,
+    .video-users {
+      position: relative;
+      z-index: 1;
+    }
+
+    .video-label {
+      font-weight: 600;
+    }
+
+    .video-users {
+      background: rgba(255,255,255,0.18);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .mini-card {
+      padding: 18px;
+    }
+
+    .mini-card h4 {
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    .progress {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      margin: 12px 0 8px;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      width: 82%;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--warning));
+    }
+
+    section {
+      padding: 35px 0 75px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 600px;
+      line-height: 1.8;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .feature {
+      padding: 24px;
+      transition: 0.35s ease;
+    }
+
+    .feature:hover,
+    .course-card:hover,
+    .review:hover,
+    .pricing-card:hover,
+    .contact-box:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255,255,255,0.18);
+    }
+
+    .icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      font-size: 1.4rem;
+      background: linear-gradient(135deg, rgba(124,92,255,0.35), rgba(19,194,255,0.22));
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .feature h3 {
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .feature p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .course-card {
+      overflow: hidden;
+    }
+
+    .course-top {
+      height: 190px;
+      position: relative;
+      padding: 20px;
+      display: flex;
+      align-items: end;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .bg1 {
+      background: linear-gradient(rgba(8,13,27,0.1), rgba(8,13,27,0.75)), url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80') center/cover;
+    }
+
+    .bg2 {
+      background: linear-gradient(rgba(8,13,27,0.1), rgba(8,13,27,0.75)), url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=80') center/cover;
+    }
+
+    .bg3 {
+      background: linear-gradient(rgba(8,13,27,0.1), rgba(8,13,27,0.75)), url('https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=1000&q=80') center/cover;
+    }
+
+    .course-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    .course-bottom {
+      padding: 22px;
+    }
+
+    .course-bottom h3 {
+      margin-bottom: 10px;
+      font-size: 1.18rem;
+    }
+
+    .course-bottom p {
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+    }
+
+    .course-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      color: #d7e4ff;
+      font-size: 0.92rem;
+      flex-wrap: wrap;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .review {
+      padding: 24px;
+    }
+
+    .stars {
+      margin-bottom: 16px;
+      color: #ffd56a;
+      letter-spacing: 2px;
+    }
+
+    .review p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .review-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .pricing-card {
+      padding: 28px;
+      position: relative;
+    }
+
+    .popular {
+      border: 1px solid rgba(124,92,255,0.4);
+      transform: scale(1.03);
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+    }
+
+    .price {
+      font-size: 2.6rem;
+      font-weight: 800;
+      margin: 16px 0;
+    }
+
+    .pricing-card p,
+    .pricing-card li {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .pricing-card ul {
+      margin: 18px 0 26px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .pricing-card li::before {
+      content: "✔ ";
+      color: #89ffb2;
+      font-weight: 700;
+    }
+
+    .contact {
+      padding-bottom: 90px;
+    }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .contact-box {
+      padding: 28px;
+    }
+
+    .contact-box h3 {
+      margin-bottom: 14px;
+      font-size: 1.4rem;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .input,
+    textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 14px 16px;
+      color: white;
+      outline: none;
+      transition: 0.3s ease;
+    }
+
+    textarea {
+      resize: none;
+      min-height: 130px;
+      margin: 14px 0 18px;
+    }
+
+    .input:focus,
+    textarea:focus {
+      border-color: rgba(124,92,255,0.55);
+      box-shadow: 0 0 0 4px rgba(124,92,255,0.14);
+    }
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 22px 0 35px;
+      color: var(--muted);
+    }
+
+    .footer-wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1100px) {
+      .hero-grid,
+      .contact-wrap,
+      .courses-grid,
+      .features-grid,
+      .reviews-grid,
+      .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 78px;
+        left: 4%;
+        right: 4%;
+        flex-direction: column;
+        padding: 20px;
+        background: rgba(7, 15, 28, 0.96);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 20px;
+      }
+
+      .nav-links.active { display: flex; }
+      .menu-toggle { display: block; }
+
+      .features-grid,
+      .courses-grid,
+      .reviews-grid,
+      .pricing-grid,
+      .stats,
+      .mini-grid,
+      .form-grid,
+      .contact-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 50px;
+      }
+
+      .section-head {
+        align-items: start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">
+          <div class="logo-badge">EP</div>
+          <span>EduPulse</span>
+        </div>
+
+        <div class="nav-links" id="navLinks">
+          <a href="#home">Home</a>
+          <a href="#features">Features</a>
+          <a href="#courses">Courses</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#contact">Contact</a>
+          <a href="#" class="btn btn-primary">Join Now</a>
+        </div>
+
+        <div class="menu-toggle" id="menuToggle">☰</div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="tag">
+            <span class="dot"></span>
+            <span>Smart online classes with live AI support</span>
+          </div>
+          <h1>
+            Learn <span class="gradient-text">faster, smarter, and cooler</span> with a next-gen online class website.
+          </h1>
+          <p>
+            EduPulse is a premium online learning platform with live classes, real-time attendance, recorded sessions, interactive quizzes, progress tracking, doubt rooms, certificate generation, student dashboard, and beautiful modern UI.
+          </p>
+          <div class="hero-actions">
+            <a href="#courses" class="btn btn-primary">Explore Courses</a>
+            <a href="#pricing" class="btn btn-outline">See Pricing</a>
+          </div>
+
+          <div class="stats">
+            <div class="stat-card">
+              <h3>25K+</h3>
+              <p>Active students learning every day</p>
+            </div>
+            <div class="stat-card">
+              <h3>900+</h3>
+              <p>Live classes and recorded lessons</p>
+            </div>
+            <div class="stat-card">
+              <h3>96%</h3>
+              <p>Course completion satisfaction rate</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="dashboard">
+            <div class="dash-top">
+              <div class="dash-title">
+                <h3>Student Dashboard</h3>
+                <span>Advanced learning experience</span>
+              </div>
+              <div class="live-pill">● Live Class</div>
+            </div>
+
+            <div class="video-card">
+              <div class="video-screen">
+                <div class="video-label">UI/UX Masterclass — Ongoing</div>
+                <div class="video-users">128 students online</div>
+              </div>
+            </div>
+
+            <div class="mini-grid">
+              <div class="mini-card">
+                <h4>Course Progress</h4>
+                <strong>82% Complete</strong>
+                <div class="progress"><span></span></div>
+                <small style="color: var(--muted);">8 of 10 modules done</small>
+              </div>
+              <div class="mini-card">
+                <h4>Upcoming Class</h4>
+                <strong>JavaScript Pro</strong>
+                <p style="margin-top: 8px; color: var(--muted);">Today • 7:30 PM • Live doubt session</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Advanced features for a powerful online class website</h2>
+            <p>Everything a modern student needs in one platform — from live learning to analytics and certification.</p>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature">
+            <div class="icon">🎥</div>
+            <h3>Live HD Classes</h3>
+            <p>Host beautiful real-time classes with smooth video sessions, screen sharing, and class reminders.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">📝</div>
+            <h3>Instant Quizzes</h3>
+            <p>Run quizzes and assignments after every lecture to test learning and improve retention.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">📊</div>
+            <h3>Progress Tracking</h3>
+            <p>Students can track attendance, score, chapter completion, and weekly performance graphs.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">🤖</div>
+            <h3>AI Doubt Support</h3>
+            <p>Quick smart answers for student doubts, summaries, and revision help inside the platform.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">🎓</div>
+            <h3>Certificates</h3>
+            <p>Generate completion certificates automatically for students after course milestones.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">📚</div>
+            <h3>Recorded Lectures</h3>
+            <p>Missed a class? Students can replay full sessions anytime with notes and timestamp bookmarks.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">💬</div>
+            <h3>Live Chat Rooms</h3>
+            <p>Create class discussion rooms for instant communication between teachers and students.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">🔐</div>
+            <h3>Secure Login</h3>
+            <p>Safe student accounts, premium access control, and protected course resources.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="courses">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Trending online classes</h2>
+            <p>Choose from high-demand courses designed with live sessions, assignments, and practical learning.</p>
+          </div>
+          <a href="#" class="btn btn-outline">View All Courses</a>
+        </div>
+
+        <div class="courses-grid">
+          <div class="course-card">
+            <div class="course-top bg1">
+              <div class="course-badge">Popular</div>
+              <h3>Frontend Development Bootcamp</h3>
+            </div>
+            <div class="course-bottom">
+              <p>Master HTML, CSS, JavaScript, responsive design, animations, and project building from scratch.</p>
+              <div class="course-meta">
+                <span>⏱ 12 Weeks</span>
+                <span>👨‍🎓 3.2K Students</span>
+                <span>⭐ 4.9</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="course-card">
+            <div class="course-top bg2">
+              <div class="course-badge">Live Now</div>
+              <h3>UI/UX Design Mastery</h3>
+            </div>
+            <div class="course-bottom">
+              <p>Learn wireframes, design systems, Figma workflows, app interfaces, and modern web layouts.</p>
+              <div class="course-meta">
+                <span>⏱ 10 Weeks</span>
+                <span>👨‍🎓 2.4K Students</span>
+                <span>⭐ 4.8</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="course-card">
+            <div class="course-top bg3">
+              <div class="course-badge">New</div>
+              <h3>Python + AI Basics</h3>
+            </div>
+            <div class="course-bottom">
+              <p>Start Python coding, automation, data handling, and beginner-friendly AI concepts with mini projects.</p>
+              <div class="course-meta">
+                <span>⏱ 14 Weeks</span>
+                <span>👨‍🎓 4.1K Students</span>
+                <span>⭐ 5.0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>What students say</h2>
+            <p>Real feedback from learners who used the platform to improve skills and grow faster.</p>
+          </div>
+        </div>
+
+        <div class="reviews-grid">
+          <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>This platform looks premium and feels super smooth. The dashboard, live classes, and progress tracker are amazing.</p>
+            <div class="review-user">
+              <div class="avatar">RK</div>
+              <div>
+                <strong>Raj Kumar</strong><br>
+                <small style="color: var(--muted);">Web Student</small>
+              </div>
+            </div>
+          </div>
+          <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>I loved the modern design and easy navigation. Recorded lectures and quiz sections helped me revise quickly.</p>
+            <div class="review-user">
+              <div class="avatar">VS</div>
+              <div>
+                <strong>Vaishnavi Shah</strong><br>
+                <small style="color: var(--muted);">UI/UX Learner</small>
+              </div>
+            </div>
+          </div>
+          <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>The interface looks next level. It gives real app vibes, not just a simple class website. Very professional.</p>
+            <div class="review-user">
+              <div class="avatar">AM</div>
+              <div>
+                <strong>Aryan Mehta</strong><br>
+                <small style="color: var(--muted);">Coding Enthusiast</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Simple pricing plans</h2>
+            <p>Pick a plan for your learning style with premium access, recorded lessons, and certificates.</p>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <h3>Starter</h3>
+            <div class="price">₹499</div>
+            <p>Perfect for beginners starting one course.</p>
+            <ul>
+              <li>1 live course access</li>
+              <li>Weekly assignments</li>
+              <li>Basic student dashboard</li>
+              <li>Email support</li>
+            </ul>
+            <a href="#" class="btn btn-outline">Choose Plan</a>
+          </div>
+
+          <div class="pricing-card popular">
+            <div class="popular-tag">Best Choice</div>
+            <h3>Pro</h3>
+            <div class="price">₹999</div>
+            <p>Best for serious learners with full feature access.</p>
+            <ul>
+              <li>Unlimited live classes</li>
+              <li>All recordings included</li>
+              <li>Advanced analytics</li>
+              <li>Certificate generation</li>
+              <li>Priority doubt support</li>
+            </ul>
+            <a href="#" class="btn btn-primary">Choose Plan</a>
+          </div>
+
+          <div class="pricing-card">
+            <h3>Elite</h3>
+            <div class="price">₹1499</div>
+            <p>Built for teams, institutes, and premium mentorship.</p>
+            <ul>
+              <li>Everything in Pro</li>
+              <li>1-on-1 mentor calls</li>
+              <li>Private group sessions</li>
+              <li>Custom certificates</li>
+              <li>Placement guidance</li>
+            </ul>
+            <a href="#" class="btn btn-outline">Choose Plan</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-wrap">
+        <div class="contact-box">
+          <h3>Why this design stands out</h3>
+          <p>This website uses glassmorphism, gradients, dashboard cards, premium shadows, responsive layout, course sections, pricing cards, and interactive contact design to give a truly advanced online-class feel.</p>
+          <p>It is perfect for projects, GitHub portfolios, internship showcases, and college submissions.</p>
+          <a href="#home" class="btn btn-primary">Back to Top</a>
+        </div>
+
+        <div class="contact-box">
+          <h3>Get in touch</h3>
+          <p>Want to enroll, ask questions, or create your own online learning platform? Send a message below.</p>
+          <form>
+            <div class="form-grid">
+              <input class="input" type="text" placeholder="Your Name" />
+              <input class="input" type="email" placeholder="Your Email" />
+            </div>
+            <textarea placeholder="Write your message..."></textarea>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <p>© 2026 EduPulse. Designed for smart online learning.</p>
+      <p>Live Classes • Quizzes • Dashboard • Certificates</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>
